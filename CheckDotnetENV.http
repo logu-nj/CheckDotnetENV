@@ -1,0 +1,6 @@
+@CheckDotnetENV_HostAddress = http://localhost:5095
+
+GET {{CheckDotnetENV_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
