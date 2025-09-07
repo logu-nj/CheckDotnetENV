@@ -20,11 +20,16 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
+foreach (var val in builder.Configuration.AsEnumerable())
+{
+    Console.WriteLine(val.Key+" = "+val.Value);
+}
+
 app.UseHttpsRedirection();
 
-app.MapGet("/check", (IConfiguration config,IOptions<Storage> storage) =>
+app.MapGet("/check", (IConfiguration config, IOptions<Storage> storage) =>
 {
-    System.Console.WriteLine(config["Storage:AWS"]+" "+storage.Value.Bucket);
+    System.Console.WriteLine(config["Storage:AWS"] + " " + storage.Value.Bucket);
     return config.AsEnumerable().ToDictionary();
 })
 .WithName("GetWeatherForecast")
